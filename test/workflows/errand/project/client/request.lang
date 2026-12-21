@@ -1,0 +1,5 @@
+import "../rules/limits.lang" (fitsCapacity)
+
+def admit : Int -> ExitCode := fun n => boolIf (fitsCapacity n 10) (exitCodeOf 0) (exitCodeOf 1)
+
+def requiredCapacity : Path (Prod ExitCode (Prod ExitCode ExitCode)) (pair (admit 9) (pair (admit 10) (admit 11))) (pair (exitCodeOf 0) (pair (exitCodeOf 0) (exitCodeOf 1))) := refl

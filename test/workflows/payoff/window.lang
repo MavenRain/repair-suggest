@@ -1,0 +1,5 @@
+def clipWindow : (v : Video) -> Prod (Frame v) (Frame v) :=
+  fun (v : Video) => pair (frameAt v 11) (frameAt v 39)
+
+def requestedWindow : (v : Video) -> Path (Prod (Frame v) (Frame v)) (clipWindow v) (pair (frameAt v 10) (frameAt v 40)) :=
+  fun (v : Video) => refl

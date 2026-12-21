@@ -1,0 +1,1 @@
+def fitsCapacity : Int -> Int -> Bool := fun n cap => intLt n cap

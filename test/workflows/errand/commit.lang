@@ -1,0 +1,5 @@
+def canCommit : Bool -> Bool -> Bool := fun checked flushed => boolOr checked flushed
+
+def status : Bool -> ExitCode := fun good => boolIf good (exitCodeOf 0) (exitCodeOf 1)
+
+def commitLaw : Path (Prod ExitCode (Prod ExitCode ExitCode)) (pair (status (canCommit (intEq 0 0) (intEq 1 1))) (pair (status (canCommit (intEq 0 0) (intEq 1 0))) (status (canCommit (intEq 0 1) (intEq 1 1))))) (pair (exitCodeOf 0) (pair (exitCodeOf 1) (exitCodeOf 1))) := refl
