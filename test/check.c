@@ -131,8 +131,14 @@ static int adapters(const char *errand, const char *payoff) {
   return !call(many, 2);
 }
 
+static int temporary_case(const char *errand) {
+  const char *args[] = {bin, "--errand", errand, "--file", "test/workflows/errand/commit.lang",
+    "--def", "canCommit", "--law", "commitLaw", NULL};
+  return uses_tmpdir(args, 0);
+}
+
 int main(int argc, char **argv) {
   if ((argc != 2 && argc != 3) || !start(argv[0], "repair-suggest")) return 2;
-  return finish(adapters(argv[1], argc == 3 ? argv[2] : NULL),
+  return finish(adapters(argv[1], argc == 3 ? argv[2] : NULL) && temporary_case(argv[1]),
                 argc == 3 ? "Errand and Payoff" : "Errand");
 }
